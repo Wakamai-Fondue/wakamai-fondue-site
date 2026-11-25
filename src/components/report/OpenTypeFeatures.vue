@@ -308,7 +308,7 @@ export default {
 			hasRequiredFeatures:
 				this.font.features.filter((f) => f.state === "fixed").length >
 				0,
-			featureChars: this.getFeatureChars(),
+			featureChars: this.font.defaultFeatureChars,
 		};
 	},
 	computed: {
@@ -320,26 +320,6 @@ export default {
 		},
 	},
 	methods: {
-		getFeatureChars() {
-			// Try to return the "best" layout features
-			if (
-				"DFLT" in this.font.featureChars &&
-				"dflt" in this.font.featureChars["DFLT"]
-			) {
-				return this.font.featureChars["DFLT"]["dflt"];
-			} else if (
-				"latn" in this.font.featureChars &&
-				"dflt" in this.font.featureChars["latn"]
-			) {
-				return this.font.featureChars["latn"]["dflt"];
-			} else if (Object.keys(this.font.featureChars).length > 0) {
-				// If all else fails, return first
-				const first = Object.keys(this.font.featureChars)[0];
-				return Object.values(this.font.featureChars[first])[0];
-			} else {
-				return {};
-			}
-		},
 		flipState(feature) {
 			this.currentStates[feature] =
 				this.currentStates[feature] === 0 ? 1 : 0;
