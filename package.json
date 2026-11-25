@@ -14,7 +14,7 @@
 		"prettier": "prettier --write \"src/**/*.{js,vue}\""
 	},
 	"dependencies": {
-		"@wakamai-fondue/engine": "git+https://github.com/Wakamai-Fondue/wakamai-fondue-engine.git#d57ebb52d2fcc0cf5cdbf11b6b0f86e9d76c9ff4",
+		"@wakamai-fondue/engine": "git+https://github.com/Wakamai-Fondue/wakamai-fondue-engine.git#82e7b994e39332c16ef71578d36a08b7c20bc8b8",
 		"prismjs": "^1.30.0",
 		"vue": "^3.5.45",
 		"vue-prism-component": "^2.0.0"
