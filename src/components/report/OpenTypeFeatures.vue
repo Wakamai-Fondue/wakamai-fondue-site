@@ -370,7 +370,7 @@ export default {
 			return this.variableStyles + featureSettings;
 		},
 		getFeatureCSS(feature) {
-			return this.font.featureCSS(feature, { format: "both" });
+			return this.font.featureCSS(feature);
 		},
 		getCombinedFeatureCSS(feature, combinedFeature) {
 			return `font-feature-settings: "${feature}", "${combinedFeature}";`;
