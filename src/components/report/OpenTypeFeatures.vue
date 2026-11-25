@@ -373,7 +373,7 @@ export default {
 			return this.font.featureCSS(feature);
 		},
 		getCombinedFeatureCSS(feature, combinedFeature) {
-			return `font-feature-settings: "${feature}", "${combinedFeature}";`;
+			return `font-feature-settings: "${feature}" on, "${combinedFeature}" on;`;
 		},
 		showAllCombinations(tag) {
 			this.expandedFeatures[tag] = true;
