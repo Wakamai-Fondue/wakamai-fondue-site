@@ -390,21 +390,7 @@ export default {
 			return this.variableStyles + featureSettings;
 		},
 		getFeatureCSS(feature) {
-			// Type 3 lookups are non-boolean, deal with those if we got 'em
-			if (this.featureChars[feature]?.lookups) {
-				const type3Lookup = this.featureChars[feature]["lookups"].find(
-					(lookup) => lookup.type === 3
-				);
-
-				if (type3Lookup) {
-					const maxAlternates = this.getMaxAlternates(type3Lookup);
-					if (maxAlternates > 1) {
-						return `font-feature-settings: "${feature}" 1; /* Use value 1 to ${maxAlternates} for all alternates */`;
-					}
-				}
-			}
-
-			return `font-feature-settings: "${feature}";`;
+			return this.font.featureCSS(feature, { format: "both" });
 		},
 		getCombinedFeatureCSS(feature, combinedFeature) {
 			return `font-feature-settings: "${feature}", "${combinedFeature}";`;
@@ -458,12 +444,6 @@ export default {
 			} else {
 				return combinations.join(" ");
 			}
-		},
-		getMaxAlternates(lookup) {
-			if (!lookup.alternateCount || lookup.alternateCount.length === 0) {
-				return 0;
-			}
-			return Math.max(...lookup.alternateCount);
 		},
 		getCustomFeatureText(tag) {
 			return this.previewTexts.features[tag] || null;
