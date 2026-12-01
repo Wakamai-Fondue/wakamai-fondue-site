@@ -33,6 +33,7 @@
 				:key="`optfeat_${feature.tag}`"
 				class="feature-demo"
 			>
+				<h3>{{ getFeatureName(feature.tag) }}</h3>
 				<div class="feature-control" :id="`feature-${feature.tag}`">
 					<span class="opentype-label">{{ feature.tag }}</span>
 					{{ feature.uiName || feature.name }}
@@ -215,6 +216,7 @@
 				>
 					<div class="feature-control">
 						<span class="opentype-label">{{ feature.tag }}</span>
+						{{ getFeatureName(feature.tag) }}
 						<span class="plus">and</span>
 						<span class="opentype-label">{{ combinedTag }}</span>
 						{{ getFeatureName(combinedTag) }}
@@ -471,6 +473,10 @@ export default {
 	margin: var(--small-margin) 0;
 }
 
+.code + .feature-control {
+	margin-top: 1rem;
+}
+
 .sample {
 	background: var(--light-grey);
 	padding: 0.5rem;
@@ -506,6 +512,7 @@ export default {
 }
 
 .plus {
-	padding: 0 0.6em 0 0.25em;
+	padding: 0 0.5em 0 0.4em;
+	color: var(--unlighterer-grey);
 }
 </style>
