@@ -308,7 +308,7 @@ export default {
 			hasRequiredFeatures:
 				this.font.features.filter((f) => f.state === "fixed").length >
 				0,
-			featureChars: this.getFeatureChars(),
+			featureChars: this.font.defaultFeatureChars,
 		};
 	},
 	computed: {
@@ -320,26 +320,6 @@ export default {
 		},
 	},
 	methods: {
-		getFeatureChars() {
-			// Try to return the "best" layout features
-			if (
-				"DFLT" in this.font.featureChars &&
-				"dflt" in this.font.featureChars["DFLT"]
-			) {
-				return this.font.featureChars["DFLT"]["dflt"];
-			} else if (
-				"latn" in this.font.featureChars &&
-				"dflt" in this.font.featureChars["latn"]
-			) {
-				return this.font.featureChars["latn"]["dflt"];
-			} else if (Object.keys(this.font.featureChars).length > 0) {
-				// If all else fails, return first
-				const first = Object.keys(this.font.featureChars)[0];
-				return Object.values(this.font.featureChars[first])[0];
-			} else {
-				return {};
-			}
-		},
 		flipState(feature) {
 			this.currentStates[feature] =
 				this.currentStates[feature] === 0 ? 1 : 0;
@@ -359,7 +339,8 @@ export default {
 			return (
 				this.featureChars[feature.tag] &&
 				this.featureChars[feature.tag]["lookups"].length &&
-				this.featureChars[feature.tag]["lookups"][0]["input"].length
+				this.featureChars[feature.tag]["lookups"][0]["input"].flat()
+					.length
 			);
 		},
 		// Use onState for features that take a specific number
@@ -390,24 +371,10 @@ export default {
 			return this.variableStyles + featureSettings;
 		},
 		getFeatureCSS(feature) {
-			// Type 3 lookups are non-boolean, deal with those if we got 'em
-			if (this.featureChars[feature]?.lookups) {
-				const type3Lookup = this.featureChars[feature]["lookups"].find(
-					(lookup) => lookup.type === 3
-				);
-
-				if (type3Lookup) {
-					const maxAlternates = this.getMaxAlternates(type3Lookup);
-					if (maxAlternates > 1) {
-						return `font-feature-settings: "${feature}" 1; /* Use value 1 to ${maxAlternates} for all alternates */`;
-					}
-				}
-			}
-
-			return `font-feature-settings: "${feature}";`;
+			return this.font.featureCSS(feature);
 		},
 		getCombinedFeatureCSS(feature, combinedFeature) {
-			return `font-feature-settings: "${feature}", "${combinedFeature}";`;
+			return this.font.combinedFeatureCSS([feature, combinedFeature]);
 		},
 		showAllCombinations(tag) {
 			this.expandedFeatures[tag] = true;
@@ -458,12 +425,6 @@ export default {
 			} else {
 				return combinations.join(" ");
 			}
-		},
-		getMaxAlternates(lookup) {
-			if (!lookup.alternateCount || lookup.alternateCount.length === 0) {
-				return 0;
-			}
-			return Math.max(...lookup.alternateCount);
 		},
 		getCustomFeatureText(tag) {
 			return this.previewTexts.features[tag] || null;
