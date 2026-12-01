@@ -33,6 +33,7 @@
 				:key="`optfeat_${feature.tag}`"
 				class="feature-demo"
 			>
+				<h3>{{ getFeatureName(feature.tag) }}</h3>
 				<div class="feature-control" :id="`feature-${feature.tag}`">
 					<span class="opentype-label">{{ feature.tag }}</span>
 					{{ feature.uiName || feature.name }}
