@@ -14,20 +14,20 @@
 		"prettier": "prettier --write \"src/**/*.{js,vue}\""
 	},
 	"dependencies": {
-		"@wakamai-fondue/engine": "git+https://github.com/Wakamai-Fondue/wakamai-fondue-engine.git#267e207e1f6af10d66d6c26dfbf40689ee698425",
+		"@wakamai-fondue/engine": "github:Wakamai-Fondue/wakamai-fondue-engine#8b2e71eb7a56274c8ff41fdeffe56b77765ca666",
 		"prismjs": "^1.30.0",
-		"vue": "^3.5.45",
+		"vue": "^3.5.46",
 		"vue-prism-component": "^2.0.0"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@vitejs/plugin-vue": "^6.0.11",
-		"eslint": "^10.15.0",
-		"eslint-plugin-vue": "^10.12.1",
+		"eslint": "^10.16.0",
+		"eslint-plugin-vue": "^10.13.0",
 		"globals": "^17.14.0",
 		"npm-run-all": "^4.1.5",
 		"prettier": "^3.10.1",
-		"vite": "^8.3.8"
+		"vite": "^8.4.0"
 	},
 	"engines": {
 		"node": ">=22"
