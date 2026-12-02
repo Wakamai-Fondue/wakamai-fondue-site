@@ -26,10 +26,14 @@
 			<p>
 				Some are turned on by default, but can be turned off. Others are
 				turned off by default, but can be turned on.
-				<label v-if="hasAalt">
-					<input type="checkbox" v-model="showAalt" />
-					Show aalt
-				</label>
+				<template v-if="hasAalt">
+					The "Access All Alternates" feature is a catch-all feature
+					not really meant for end users, so it's hidden.
+					<label>
+						<input type="checkbox" v-model="showAalt" />
+						Show anyway
+					</label>
+				</template>
 			</p>
 
 			<div
