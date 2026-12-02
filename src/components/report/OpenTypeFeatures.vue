@@ -26,7 +26,7 @@
 			<p>
 				Some are turned on by default, but can be turned off. Others are
 				turned off by default, but can be turned on.
-				<label>
+				<label v-if="hasAalt">
 					<input type="checkbox" v-model="showAalt" />
 					Show aalt
 				</label>
@@ -313,6 +313,7 @@ export default {
 			hasRequiredFeatures:
 				this.font.features.filter((f) => f.state === "fixed").length >
 				0,
+			hasAalt: this.font.features.some((f) => f.tag === "aalt"),
 			featureChars: this.font.defaultFeatureChars,
 		};
 	},
