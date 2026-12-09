@@ -78,6 +78,11 @@
 							Include on-by-default features
 						</label>
 
+						<label v-if="hasAalt">
+							<input type="checkbox" v-model="includeAalt" />
+							Include Access All Alternates
+						</label>
+
 						<label>
 							<input
 								type="checkbox"
@@ -121,6 +126,7 @@ export default {
 			includeVariables: true,
 			includeFeatures: true,
 			includeDefaultOnFeatures: false,
+			includeAalt: false,
 			fontFeatureSettingsOnly: false,
 			useNamespace: false,
 			namespace: this.font.slug,
@@ -135,7 +141,7 @@ export default {
 					fontFeatureFallback: this.includeFontFeatureFallback,
 					fontFeatureSettingsOnly: this.fontFeatureSettingsOnly,
 					variables: this.includeVariables,
-					features: this.includeFeatures,
+					features: this.includeFeatures ? this.featureTags : false,
 					includeDefaultOnFeatures: this.includeDefaultOnFeatures,
 				},
 				namespace: this.useNamespace ? this.namespace : "",
@@ -150,6 +156,14 @@ export default {
 		},
 		hasFeatures() {
 			return this.font.features && this.font.features.length > 0;
+		},
+		featureTags() {
+			return this.font.features
+				.map((f) => f.tag)
+				.filter((tag) => this.includeAalt || tag !== "aalt");
+		},
+		hasAalt() {
+			return this.font.features.some((f) => f.tag === "aalt");
 		},
 		hasDefaultOnFeatures() {
 			return this.font.features.some((f) => f.state === "on");

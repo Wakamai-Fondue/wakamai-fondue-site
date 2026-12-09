@@ -26,6 +26,14 @@
 			<p>
 				Some are turned on by default, but can be turned off. Others are
 				turned off by default, but can be turned on.
+				<template v-if="hasAalt">
+					The "Access All Alternates" feature is a catch-all feature
+					not really meant for end users, so it's hidden.
+					<label>
+						<input type="checkbox" v-model="showAalt" />
+						Show anyway
+					</label>
+				</template>
 			</p>
 
 			<div
@@ -209,9 +217,7 @@
 				</div>
 
 				<template
-					v-for="(chars, combinedTag) in featureChars[feature.tag]?.[
-						'combinesWith'
-					]"
+					v-for="(chars, combinedTag) in getCombinesWith(feature.tag)"
 					:key="`combined_${feature.tag}_${combinedTag}`"
 				>
 					<div class="feature-control">
@@ -304,18 +310,23 @@ export default {
 		return {
 			currentStates: [],
 			expandedFeatures: {},
+			showAalt: false,
 			hasOptionalFeatures:
 				this.font.features.filter((f) => f.state !== "fixed").length >
 				0,
 			hasRequiredFeatures:
 				this.font.features.filter((f) => f.state === "fixed").length >
 				0,
+			hasAalt: this.font.features.some((f) => f.tag === "aalt"),
 			featureChars: this.font.defaultFeatureChars,
 		};
 	},
 	computed: {
 		optionalFeatures() {
-			return this.font.features.filter((f) => f.state !== "fixed");
+			return this.font.features.filter(
+				(f) =>
+					f.state !== "fixed" && (this.showAalt || f.tag !== "aalt")
+			);
 		},
 		requiredFeatures() {
 			return this.font.features.filter((f) => f.state === "fixed");
@@ -334,8 +345,14 @@ export default {
 			);
 		},
 		hasCombinations(feature) {
-			const combinesWith = this.featureChars[feature.tag]?.combinesWith;
-			return combinesWith && Object.keys(combinesWith).length > 0;
+			return Object.keys(this.getCombinesWith(feature.tag)).length > 0;
+		},
+		getCombinesWith(tag) {
+			const combinesWith = { ...this.featureChars[tag]?.combinesWith };
+			if (!this.showAalt) {
+				delete combinesWith.aalt;
+			}
+			return combinesWith;
 		},
 		isValidFeature(feature) {
 			return (

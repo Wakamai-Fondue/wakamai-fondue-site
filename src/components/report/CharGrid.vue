@@ -183,6 +183,8 @@ export default {
 }
 
 .label {
+	font-family: var(--system-font-stack);
+	font-variation-settings: normal;
 	flex: none;
 	font-size: 0.75rem;
 	margin-top: 0.5rem;
